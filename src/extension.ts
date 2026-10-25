@@ -4,6 +4,8 @@ import { DevToolkitPanel } from './panel';
 import { buildPayload } from './detect';
 
 export function activate(context: vscode.ExtensionContext) {
+    DevToolkitPanel.store = context.globalState;
+
     // ---- Status bar button (bottom bar) ----
     const statusBarItem = vscode.window.createStatusBarItem('devToolkit.status', vscode.StatusBarAlignment.Left, 100);
     statusBarItem.name = 'Dev Toolkit';
@@ -28,7 +30,6 @@ export function activate(context: vscode.ExtensionContext) {
         }),
 
         vscode.commands.registerCommand('devToolkit.sendSelection', () => sendFromEditor(context, false)),
-        vscode.commands.registerCommand('devToolkit.sendSelectionToCompare', () => sendFromEditor(context, true)),
 
         vscode.commands.registerCommand('devToolkit.sendFile', async (uri?: vscode.Uri) => {
             if (!uri) { return; }

@@ -13,7 +13,6 @@ Select code or JSON → right-click → **Send to Dev Toolkit** (or press `Ctrl+
 - Valid JSON (including JSON with comments / trailing commas) goes to the **JSON** tab.
 - Anything else goes to the **Code** tab, using the file's language.
 - Nothing selected? The whole file is sent.
-- **Send to Dev Toolkit Compare** puts the selection into Compare panel A, and the next one into B.
 - In the Explorer, right-click a file → **Send to Dev Toolkit**.
 
 ## Code tab

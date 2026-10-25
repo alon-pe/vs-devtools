@@ -7,9 +7,11 @@ function nonce(): string {
     return s;
 }
 
-export function getWebviewHtml(webview: vscode.Webview, extensionUri: vscode.Uri): string {
+export function getWebviewHtml(webview: vscode.Webview, extensionUri: vscode.Uri, savedState?: unknown): string {
     const media = (f: string) => webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', f));
     const n = nonce();
+    // JSON inside <script>: escape '<' so saved content can never close the tag.
+    const stateJson = JSON.stringify(savedState ?? null).replace(/</g, '\\u003c');
     return /* html */ `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,6 +24,7 @@ export function getWebviewHtml(webview: vscode.Webview, extensionUri: vscode.Uri
 <body>
 <div id="app"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script nonce="${n}" id="saved-state" type="application/json">${stateJson}</script>
 <script nonce="${n}" src="${media('core.js')}"></script>
 <script nonce="${n}" src="${media('main.js')}"></script>
 </body>

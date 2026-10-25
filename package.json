@@ -1,13 +1,9 @@
 {
-  "name": "dev-toolkit",
-  "displayName": "Dev Toolkit",
+  "name": "json-viewer-plus",
+  "displayName": "json-viewer-plus",
   "description": "Code & JSON viewer and compare, right inside VS Code. Send any selection from the editor with a right-click.",
   "publisher": "alonpe",
-<<<<<<< HEAD
-  "version": "1.2.0",
-=======
-  "version": "1.0.0",
->>>>>>> 404db4675b4bc2e698a7de074f685a589623fddc
+  "version": "1.3.0",
   "icon": "media/icon.png",
   "license": "MIT",
   "engines": {
@@ -46,11 +42,6 @@
         "category": "Dev Toolkit"
       },
       {
-        "command": "devToolkit.sendSelectionToCompare",
-        "title": "Send to Dev Toolkit Compare",
-        "category": "Dev Toolkit"
-      },
-      {
         "command": "devToolkit.sendFile",
         "title": "Send to Dev Toolkit",
         "category": "Dev Toolkit"
@@ -61,10 +52,6 @@
         {
           "command": "devToolkit.sendSelection",
           "group": "9_devtoolkit@1"
-        },
-        {
-          "command": "devToolkit.sendSelectionToCompare",
-          "group": "9_devtoolkit@2"
         }
       ],
       "explorer/context": [
@@ -124,11 +111,7 @@
   },
   "repository": {
     "type": "git",
-<<<<<<< HEAD
     "url": "https://github.com/AlonPeleg/json-viewer-plus"
-=======
-    "url": "https://github.com/AlonPeleg/code-compare"
->>>>>>> 404db4675b4bc2e698a7de074f685a589623fddc
   },
   "homepage": "https://alonpeleg.github.io/devtools/"
 }

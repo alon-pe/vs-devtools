@@ -7,6 +7,9 @@ import { getWebviewHtml } from './webviewHtml';
 export class DevToolkitPanel {
     public static readonly viewType = 'devToolkit';
     public static current: DevToolkitPanel | undefined;
+    /** Persists the webview's entries / compare inputs across panel close + reopen and VS Code restarts. */
+    public static store: vscode.Memento | undefined;
+    private static readonly STATE_KEY = 'devToolkit.state';
 
     private readonly panel: vscode.WebviewPanel;
     private readonly extensionUri: vscode.Uri;
@@ -59,7 +62,7 @@ export class DevToolkitPanel {
         this.panel = panel;
         this.extensionUri = extensionUri;
         this.panel.iconPath = vscode.Uri.joinPath(extensionUri, 'media', 'icon.png');
-        this.panel.webview.html = getWebviewHtml(this.panel.webview, extensionUri);
+        this.panel.webview.html = getWebviewHtml(this.panel.webview, extensionUri, DevToolkitPanel.store?.get(DevToolkitPanel.STATE_KEY));
         this.panel.onDidDispose(() => this.dispose(), null, this.disposables);
         this.panel.webview.onDidReceiveMessage(m => this.onMessage(m), null, this.disposables);
     }
@@ -84,6 +87,18 @@ export class DevToolkitPanel {
                 pending.forEach(msg => this.panel.webview.postMessage(msg));
                 break;
             }
+            case 'saveState':
+                await DevToolkitPanel.store?.update(DevToolkitPanel.STATE_KEY, m.state);
+                break;
+            case 'floating':
+                // Move this panel into its own floating window (VS Code 1.85+).
+                this.panel.reveal(undefined, false);
+                try { await vscode.commands.executeCommand('workbench.action.moveEditorToNewWindow'); }
+                catch { vscode.window.showWarningMessage('Dev Toolkit: floating windows need VS Code 1.85 or newer.'); }
+                break;
+            case 'website':
+                await vscode.env.openExternal(vscode.Uri.parse('https://alonpeleg.github.io/devtools/'));
+                break;
             case 'copy': {
                 await vscode.env.clipboard.writeText(String(m.text ?? ''));
                 vscode.window.setStatusBarMessage(`$(check) Dev Toolkit: ${m.label || 'Copied'}`, 2000);
