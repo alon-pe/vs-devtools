@@ -1,5 +1,5 @@
 /* Dev Toolkit core — language detection, tokenizer, formatters, fold ranges and Myers diff.
-   Ported from the Dev Toolkit website (https://alonpeleg.github.io/devtools/, code.html). Pure functions, no DOM. */
+   Ported from the Dev Toolkit website (https://alon-pe.github.io/devtools/, code.html). Pure functions, no DOM. */
 const RX = {
     blockComment: '/\\*[\\s\\S]*?\\*/',
     lineSlash: '//[^\\n]*',

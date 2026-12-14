@@ -97,7 +97,7 @@ export class DevToolkitPanel {
                 catch { vscode.window.showWarningMessage('Dev Toolkit: floating windows need VS Code 1.85 or newer.'); }
                 break;
             case 'website':
-                await vscode.env.openExternal(vscode.Uri.parse('https://alonpeleg.github.io/devtools/'));
+                await vscode.env.openExternal(vscode.Uri.parse('https://alon-pe.github.io/devtools/'));
                 break;
             case 'copy': {
                 await vscode.env.clipboard.writeText(String(m.text ?? ''));

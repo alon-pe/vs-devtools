@@ -1,5 +1,8 @@
 # Change Log
 
+## 1.3.1
+- The repository link points to the new GitHub account (https://github.com/alon-pe/vs-devtools), and the Dev Toolkit website button and links open the new address: https://alon-pe.github.io/devtools/
+
 ## 1.3.0
 - Top-right buttons: open the toolkit in a floating window, and open the Dev Toolkit website.
 - Your entries and compare inputs are saved and come back when you close and reopen the panel (or restart VS Code).

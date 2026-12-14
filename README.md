@@ -1,6 +1,6 @@
 # Dev Toolkit
 
-Code & JSON viewer and compare, inside VS Code — the in-editor companion of the [Dev Toolkit website](https://alonpeleg.github.io/devtools/).
+Code & JSON viewer and compare, inside VS Code — the in-editor companion of the [Dev Toolkit website](https://alon-pe.github.io/devtools/).
 
 ## Open it
 
@@ -54,4 +54,4 @@ npm run compile      # or: npm run watch
 npx @vscode/vsce package
 ```
 
-Made by [alonpe](https://github.com/AlonPeleg).
+Made by [alonpe](https://github.com/alon-pe).
